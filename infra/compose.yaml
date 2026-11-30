@@ -1,0 +1,30 @@
+name: bomberman
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: infra/backend.Dockerfile
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          const socket = require('node:net').connect(8081, '127.0.0.1');
+          socket.once('connect', () => socket.end());
+          socket.once('error', () => process.exit(1));
+      interval: 5s
+      timeout: 2s
+      retries: 5
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: infra/frontend.Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+        restart: true
+    ports:
+      - "${FRONTEND_HOST:-127.0.0.1}:${FRONTEND_PORT:-8000}:80"

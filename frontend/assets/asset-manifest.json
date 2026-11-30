@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "art_direction_brief": "frontend/assets/arena-art.md",
+  "assets": [
+    {
+      "id": "arena-players",
+      "role": "Player animation atlas",
+      "path": "frontend/dist/img/arena-players.png",
+      "status": "integrated",
+      "technical": {
+        "dimensions": "384x128",
+        "cell": "32x32",
+        "rows": [
+          "down",
+          "left",
+          "right",
+          "up"
+        ],
+        "palette_groups": [
+          "amber",
+          "teal",
+          "lilac",
+          "coral"
+        ],
+        "poses_per_group": [
+          "idle",
+          "walk-a",
+          "walk-b"
+        ],
+        "walk_cycle": [
+          "walk-a",
+          "idle",
+          "walk-b",
+          "idle"
+        ],
+        "frame_ms": 100,
+        "anchor": "bottom-center, baseline y=30",
+        "alpha": true,
+        "filtering": "nearest",
+        "collision_role": "20×20 avatar collision box from the backend"
+      },
+      "source": {
+        "kind": "generated-and-normalized",
+        "tool": "OpenAI built-in imagegen",
+        "created_at": "2026-11-30",
+        "license_record": "Generated specifically for this project. No third-party sprite asset imported.",
+        "prompt": "Use case: stylized-concept. Game asset, transparent sprite sheet for an original top-down browser arcade maze. A single squat amber industrial maintenance robot with a wide smoked rectangular visor, a narrow cream highlight and two little charcoal work boots. Compact trapezoidal body, no weapons, no resemblance to any licensed game character. 16-bit pixel art, hard edges, chunky clusters readable at 20 px; palette of warm amber #ffc26f, brass #b46d32, light butter #ffe3ac, graphite #252526, and small dark teal visor highlights. Orthographic 3/4 overhead arcade view; no perspective grid or cast shadows.\n\nExactly twelve disconnected figures arranged in a precise four-row by three-column sheet, on a genuinely transparent background. Each cell is equally sized with wide transparent gutters. Row 1 front facing screen bottom, row 2 side facing screen left, row 3 side facing screen right, row 4 rear facing screen top. In each row columns are idle, walking with one foot forward, walking with the other foot forward. All twelve poses feature the same robot, proportions and scale. Keep feet near the same baseline in every cell and the body visually centered. Equal margins both sides. No words, numbering, guides, scene, floor, borders, shadows, extra figures, weapons or accessories. Sheet should fill the canvas while leaving safe outer padding.",
+        "edits": "Sliced 12 source poses, aligned every pose to a shared baseline, reduced to a fixed palette and derived three player colors."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true
+      }
+    },
+    {
+      "id": "arena-tiles",
+      "role": "Arena objects atlas",
+      "path": "frontend/dist/img/arena-tiles.png",
+      "status": "integrated",
+      "technical": {
+        "dimensions": "96x96",
+        "cell": "32x32",
+        "alpha": true,
+        "anchor": "center",
+        "filtering": "nearest",
+        "rows": [
+          [
+            "wall",
+            "block",
+            "bomb"
+          ],
+          [
+            "blast",
+            "blast-core",
+            "extra-bombs"
+          ],
+          [
+            "speed",
+            "bomb-range",
+            "life"
+          ]
+        ],
+        "collision_role": "Existing 30×30 tile rules distinguish solid walls, crates and bombs from blasts and pickups"
+      },
+      "source": {
+        "kind": "generated-and-normalized",
+        "tool": "OpenAI built-in imagegen",
+        "created_at": "2026-11-30",
+        "reference": "arena-players source sheet",
+        "license_record": "Generated specifically for this project. No third-party sprite asset imported.",
+        "prompt": "Use case: stylized-concept. Create a production source tile sheet for an original overhead browser arcade maze. Input image is an art-style reference only, supplying its chunky low-resolution pixel clusters, dark outlines, metallic materials and amber accents. The nine tiles are all environment art, so include zero robots or characters. Build a precise 3 column by 3 row contact sheet of exactly nine individually separated square sprites with broad entirely transparent gutters between them. Art is original, no existing game assets, no text, no labels, no grid guides, no plates behind the isolated foreground sprites, no glow beyond the pixel silhouettes. Crisp 16-bit pixel art, playable at 30 px, same high 3/4 orthographic view and top-left light as the reference. Keep each sprite centered in its equal-sized cell.\n\nRow 1 left to right: square graphite steel solid-wall tile, simple broad bevel flashing cool slate and four small corner bolts; distinct square destructible copper-brown cargo crate with a broad X-brace; circular black arcade bomb with a pin and a single warm-amber lit fuse, game icon.\nRow 2 left to right: one square footprint of vivid jagged orange and gold pixelated blast fire, no direction or long protrusions; a brighter orange/cream square starburst blast center with four short cardinal arms; small indigo and lavender battery/ammo capsule with three bright vertical bars.\nRow 3 left to right: electric mint green zigzag lightning pickup; simple amber flame pickup with a dark outline, clearly different in scale and shape from the stage explosion; saturated coral-red pixel heart pickup. The bottom three and battery are standalone tiny icons with no character, backdrop or lettering. True alpha background, no fake checkerboard, no gradients, no extra graphics.",
+        "edits": "Sliced nine source sprites, snapped transparency, centered and palette-reduced each sprite, toned down wall and crate art."
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true
+      }
+    }
+  ]
+}
